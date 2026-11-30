@@ -34,11 +34,10 @@ const shuffle = function (array) {
     return result;
 };
 
-const carveMaze = function (mazeGrid, row, col, visited) {
-    if (visited[row][col]) return;
+const carveMaze = function (mazeGrid, row, col) {
+    if (mazeGrid[row][col]) return;
 
     mazeGrid[row][col] = 1;
-    visited[row][col] = 1;
 
     const directions = shuffle([
         { x: 0, y: -2 },
@@ -52,27 +51,26 @@ const carveMaze = function (mazeGrid, row, col, visited) {
         const nextCol = col + x;
 
         if (!isCellWithinBounds(mazeGrid, nextRow, nextCol)) continue;
-        if (visited[nextRow][nextCol]) continue;
+        if (mazeGrid[nextRow][nextCol]) continue;
 
         const wallRow = row + y / 2;
         const wallCol = col + x / 2;
 
         mazeGrid[wallRow][wallCol] = 1;
 
-        carveMaze(mazeGrid, nextRow, nextCol, visited);
+        carveMaze(mazeGrid, nextRow, nextCol);
     }
 };
 
 const generateMaze = function ({ width, height }) {
     const mazeGrid = initializeMaze(width, height);
-    const visited = initializeMaze(width, height);
     const startRow = 1;
     const startCol = 1;
 
     mazeGrid[startRow][startCol - 1] = 1;
     mazeGrid[height - 2][width - 1] = 1;
 
-    carveMaze(mazeGrid, startRow, startCol, visited);
+    carveMaze(mazeGrid, startRow, startCol);
 
     return mazeGrid;
 };
